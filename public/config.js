@@ -27,7 +27,7 @@ window.AppConfig = {
         {
             id: "netflix-premium",
             name: "Netflix Premium",
-            price: 14000,
+            price: 15000,
             originalPrice: 19000,
             duration: "1 mes",
             category: "Streaming",
@@ -95,7 +95,7 @@ window.AppConfig = {
         {
             id: "crunchyroll",
             name: "Crunchyroll",
-            price: 7000,
+            price: 8000,
             originalPrice: 11000,
             duration: "1 mes",
             category: "Streaming",
@@ -117,7 +117,7 @@ window.AppConfig = {
         {
             id: "paramount",
             name: "Paramount+",
-            price: 7000,
+            price: 8000,
             originalPrice: 13000,
             duration: "1 mes",
             category: "Streaming",
