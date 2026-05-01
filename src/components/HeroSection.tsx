@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { ChevronDown, Sparkles, Star } from "lucide-react";
 import { BUSINESS_NAME } from "@/data/products";
-import logo from "@/assets/logo.jpg";
 
 const HeroSection = () => {
   const scrollToCatalog = () => {
@@ -9,10 +8,10 @@ const HeroSection = () => {
   };
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden pt-20">
       {/* Background layers */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-secondary/20" />
-      
+      <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-secondary/10" />
+
       {/* Gold diagonal lines decoration (inspired by reference) */}
       <div className="absolute inset-0 overflow-hidden opacity-[0.03]">
         <div className="absolute top-0 left-1/4 w-px h-full bg-primary rotate-12 origin-top" />
@@ -23,7 +22,7 @@ const HeroSection = () => {
 
       {/* Gold particles */}
       <div className="absolute inset-0 overflow-hidden">
-        {[...Array(30)].map((_, i) => (
+        {[...Array(15)].map((_, i) => (
           <motion.div
             key={i}
             className="absolute rounded-full"
@@ -48,8 +47,7 @@ const HeroSection = () => {
         ))}
       </div>
 
-      {/* Radial gold glow behind logo */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary/[0.04] rounded-full blur-[100px]" />
+      {/* Removed radial glow */}
 
       <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
         {/* Logo */}
@@ -57,15 +55,15 @@ const HeroSection = () => {
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, ease: "easeOut" }}
-          className="mb-8"
+          className="mb-4"
         >
           <div className="relative inline-block">
-            {/* Glow ring */}
-            <div className="absolute inset-0 rounded-full bg-primary/20 blur-2xl scale-150" />
+            {/* Removed glow ring */}
             <img
-              src={logo}
+              src={window.AppConfig.logoUrl}
               alt={BUSINESS_NAME}
-              className="relative w-40 h-40 md:w-52 md:h-52 rounded-full object-cover border-2 border-primary/30 shadow-2xl shadow-primary/20 mx-auto"
+              className="relative w-[230px] h-[230px] md:w-[290px] md:h-[290px] object-contain mx-auto"
+              decoding="async"
             />
           </div>
         </motion.div>
@@ -76,7 +74,7 @@ const HeroSection = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3 }}
         >
-          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-primary/30 bg-primary/5 mb-6">
+          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-primary/30 bg-primary/5 mb-4">
             <Sparkles className="w-4 h-4 text-primary" />
             <span className="text-sm font-body text-primary tracking-wider uppercase">Originales · Estables · Renovables</span>
           </div>
@@ -84,7 +82,7 @@ const HeroSection = () => {
 
         {/* Title */}
         <motion.h1
-          className="font-display text-4xl md:text-6xl lg:text-7xl font-bold mb-4 tracking-tight"
+          className="font-display text-3xl md:text-5xl lg:text-6xl font-bold mb-3 tracking-tight"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
@@ -96,7 +94,7 @@ const HeroSection = () => {
 
         {/* Stars */}
         <motion.div
-          className="flex items-center justify-center gap-1 mb-6"
+          className="flex items-center justify-center gap-1 mb-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.5 }}
@@ -107,7 +105,7 @@ const HeroSection = () => {
         </motion.div>
 
         <motion.p
-          className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 font-body font-light"
+          className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto mb-6 font-body font-light"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.5 }}
@@ -130,14 +128,6 @@ const HeroSection = () => {
             Ver Catálogo
             <ChevronDown className="w-5 h-5 group-hover:translate-y-1 transition-transform" />
           </button>
-          <a
-            href="https://wa.me/573175287585"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-4 border border-primary/30 text-primary font-body font-medium rounded-xl hover:bg-primary/10 transition-all duration-300 text-sm uppercase tracking-wider"
-          >
-            Solo WhatsApp
-          </a>
         </motion.div>
       </div>
 
