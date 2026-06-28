@@ -117,7 +117,7 @@ window.AppConfig = {
         {
             id: "paramount",
             name: "Paramount+",
-            price: 8000,
+            price: 13000,
             originalPrice: 13000,
             duration: "1 mes",
             category: "Streaming",
